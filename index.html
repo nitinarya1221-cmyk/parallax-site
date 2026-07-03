@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive AI Parallax Website</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#050816;
+color:white;
+overflow-x:hidden;
+}
+
+/* Navigation */
+
+header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+background:rgba(0,0,0,.35);
+backdrop-filter:blur(10px);
+z-index:1000;
+}
+
+.logo{
+font-size:30px;
+font-weight:bold;
+color:#00eaff;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:25px;
+transition:.3s;
+}
+
+nav a:hover{
+color:#00eaff;
+}
+
+.parallax{
+
+position:relative;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+height:100vh;
+
+background-attachment:fixed;
+background-size:cover;
+background-position:center;
+
+text-align:center;
+
+}
+
+.overlay{
+
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.55);
+
+}
+
+.content{
+
+position:relative;
+z-index:2;
+
+}
+
+.content h1{
+
+font-size:65px;
+margin-bottom:20px;
+text-shadow:0 0 20px cyan;
+
+}
+
+.content p{
+
+font-size:22px;
+max-width:800px;
+margin:auto;
+line-height:1.8;
+
+}
+
+button{
+
+margin-top:40px;
+padding:15px 40px;
+
+font-size:18px;
+font-weight:bold;
+
+border:none;
+border-radius:30px;
+
+background:#00eaff;
+
+cursor:pointer;
+
+transition:.4s;
+
+}
+
+button:hover{
+
+transform:scale(1.05);
+
+box-shadow:0 0 25px cyan;
+
+}
+
+
+
+.hero{
+
+background-image:url("https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1600&q=80");
+
+}
+
+.ai{
+
+background-image:url("https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1600&q=80");
+
+}
+
+.ml{
+
+background-image:url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80");
+
+}
+
+.cv{
+
+background-image:url("https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1600&q=80");
+
+}
+
+.cloud{
+
+background-image:url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80");
+
+}
+
+.section{
+
+padding:100px 8%;
+background:#081b29;
+
+}
+
+.section h2{
+
+text-align:center;
+font-size:45px;
+color:#00eaff;
+margin-bottom:50px;
+
+}
+
+.cards{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+gap:30px;
+
+}
+
+.card{
+
+background:rgba(255,255,255,.05);
+
+padding:30px;
+
+border-radius:20px;
+
+border:1px solid rgba(0,234,255,.3);
+
+transition:.4s;
+
+opacity:0;
+transform:translateY(70px);
+
+}
+
+.card:hover{
+
+transform:translateY(-10px);
+
+box-shadow:0 0 20px cyan;
+
+}
+
+.card h3{
+
+margin-bottom:20px;
+color:#00eaff;
+
+}
+
+.show{
+
+opacity:1;
+
+transform:translateY(0);
+
+transition:1s;
+
+}
+
+
+
+.counter-section{
+
+padding:80px 8%;
+background:#000814;
+
+}
+
+.counter-container{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+gap:30px;
+
+text-align:center;
+
+}
+
+.counter{
+
+font-size:60px;
+color:#00eaff;
+font-weight:bold;
+
+}
+
+.counter-box p{
+
+font-size:20px;
+
+}
+
+
+
+footer{
+
+background:#04111f;
+padding:30px;
+text-align:center;
+
+}
+
+
+
+@media(max-width:900px){
+
+.content h1{
+
+font-size:42px;
+
+}
+
+.content p{
+
+font-size:18px;
+
+}
+
+nav{
+
+display:none;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">AI WORLD</div>
+
+<nav>
+
+<a href="#">Home</a>
+<a href="#about">About</a>
+<a href="#stats">Statistics</a>
+
+</nav>
+
+</header>
+
+<section class="parallax hero">
+
+<div class="overlay"></div>
+
+<div class="content">
+
+<h1>WELCOME TO AI WORLD</h1>
+
+<p>
+
+Explore Artificial Intelligence, Machine Learning,
+Cloud Computing and Future Technologies through
+an immersive parallax experience.
+
+</p>
+
+<button onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+
+Explore
+
+</button>
+
+</div>
+
+</section>
+
+<section class="section" id="about">
+
+<h2>Artificial Intelligence</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Artificial Intelligence</h3>
+<p>AI enables machines to think, learn and solve problems like humans.</p>
+</div>
+
+<div class="card">
+<h3>Machine Learning</h3>
+<p>Algorithms improve automatically using data and experience.</p>
+</div>
+
+<div class="card">
+<h3>Deep Learning</h3>
+<p>Neural networks solve complex vision and language tasks.</p>
+</div>
+
+<div class="card">
+<h3>Natural Language Processing</h3>
+<p>Computers understand and generate human language.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="parallax ai">
+
+<div class="overlay"></div>
+
+<div class="content">
+
+<h1>Artificial Intelligence</h1>
+
+<p>AI is transforming healthcare, education, transportation and business through intelligent automation.</p>
+
+</div>
+
+</section>
+
+<section class="parallax ml">
+
+<div class="overlay"></div>
+
+<div class="content">
+
+<h1>Machine Learning</h1>
+
+<p>Machine Learning helps computers recognize patterns and make predictions using data.</p>
+
+</div>
+
+</section>
+
+<section class="parallax cv">
+
+<div class="overlay"></div>
+
+<div class="content">
+
+<h1>Computer Vision</h1>
+
+<p>Computer Vision allows machines to see and understand images and videos.</p>
+
+</div>
+
+</section>
+
+<section class="parallax cloud">
+
+<div class="overlay"></div>
+
+<div class="content">
+
+<h1>Cloud Computing</h1>
+
+<p>Cloud platforms provide scalable storage, computing power and AI services anywhere.</p>
+
+</div>
+
+</section>
+
+<section class="counter-section" id="stats">
+
+<h2 style="text-align:center;color:#00eaff;margin-bottom:50px;font-size:40px;">AI Statistics</h2>
+
+<div class="counter-container">
+
+<div class="counter-box">
+
+<div class="counter" data-target="95">0</div>
+
+<p>AI Accuracy (%)</p>
+
+</div>
+
+<div class="counter-box">
+
+<div class="counter" data-target="500">0</div>
+
+<p>Projects</p>
+
+</div>
+
+<div class="counter-box">
+
+<div class="counter" data-target="120">0</div>
+
+<p>Countries</p>
+
+</div>
+
+<div class="counter-box">
+
+<div class="counter" data-target="1000">0</div>
+
+<p>Researchers</p>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<h3>© 2026 AI WORLD | Interactive Parallax Website</h3>
+
+</footer>
+
+<script>
+
+const cards = document.querySelectorAll(".card");
+
+function revealCards(){
+
+cards.forEach(card=>{
+
+const top = card.getBoundingClientRect().top;
+const windowHeight = window.innerHeight;
+
+if(top < windowHeight-100){
+
+card.classList.add("show");
+
+}
+
+});
+
+}
+
+window.addEventListener("scroll",revealCards);
+revealCards();
+
+
+const counters = document.querySelectorAll(".counter");
+
+const speed = 100;
+
+counters.forEach(counter=>{
+
+function updateCounter(){
+
+const target = +counter.getAttribute("data-target");
+
+const count = +counter.innerText;
+
+const increment = Math.ceil(target/speed);
+
+if(count<target){
+
+counter.innerText = count+increment;
+
+setTimeout(updateCounter,20);
+
+}else{
+
+counter.innerText = target;
+
+}
+
+}
+
+updateCounter();
+
+});
+
+const heroTitle = document.querySelector(".hero h1");
+
+const originalText = heroTitle.innerText;
+
+heroTitle.innerText="";
+
+let index=0;
+
+function typing(){
+
+if(index<originalText.length){
+
+heroTitle.innerHTML+=originalText.charAt(index);
+
+index++;
+
+setTimeout(typing,80);
+
+}
+
+}
+
+typing();
+
+
+
+const glow=document.createElement("div");
+
+glow.style.position="fixed";
+glow.style.width="25px";
+glow.style.height="25px";
+glow.style.borderRadius="50%";
+glow.style.background="cyan";
+glow.style.boxShadow="0 0 40px cyan";
+glow.style.pointerEvents="none";
+glow.style.transform="translate(-50%,-50%)";
+glow.style.zIndex="9999";
+
+document.body.appendChild(glow);
+
+document.addEventListener("mousemove",(e)=>{
+
+glow.style.left=e.clientX+"px";
+
+glow.style.top=e.clientY+"px";
+
+});
+
+for(let i=0;i<40;i++){
+
+const particle=document.createElement("span");
+
+particle.style.position="fixed";
+
+particle.style.width="4px";
+
+particle.style.height="4px";
+
+particle.style.background="cyan";
+
+particle.style.borderRadius="50%";
+
+particle.style.opacity=".6";
+
+particle.style.left=Math.random()*window.innerWidth+"px";
+
+particle.style.top=Math.random()*window.innerHeight+"px";
+
+particle.style.animation="floatParticle "+(5+Math.random()*10)+"s linear infinite";
+
+document.body.appendChild(particle);
+
+}
+
+const style=document.createElement("style");
+
+style.innerHTML=`
+
+@keyframes floatParticle{
+
+0%{
+
+transform:translateY(0);
+
+opacity:.8;
+
+}
+
+100%{
+
+transform:translateY(-1200px);
+
+opacity:0;
+
+}
+
+}
+
+`;
+
+document.head.appendChild(style);
+
+
+
+window.addEventListener("scroll",()=>{
+
+const header=document.querySelector("header");
+
+if(window.scrollY>100){
+
+header.style.background="rgba(0,0,0,.85)";
+
+}else{
+
+header.style.background="rgba(0,0,0,.35)";
+
+}
+
+});
+
+const btn=document.querySelector("button");
+
+btn.addEventListener("click",function(e){
+
+let circle=document.createElement("span");
+
+circle.style.position="absolute";
+
+circle.style.width="20px";
+
+circle.style.height="20px";
+
+circle.style.borderRadius="50%";
+
+circle.style.background="white";
+
+circle.style.opacity=".5";
+
+circle.style.left=e.offsetX+"px";
+
+circle.style.top=e.offsetY+"px";
+
+circle.style.transform="translate(-50%,-50%) scale(0)";
+
+circle.style.transition=".6s";
+
+this.appendChild(circle);
+
+setTimeout(()=>{
+
+circle.style.transform="translate(-50%,-50%) scale(12)";
+
+circle.style.opacity="0";
+
+},10);
+
+setTimeout(()=>{
+
+circle.remove();
+
+},600);
+
+});
+
+btn.style.position="relative";
+
+btn.style.overflow="hidden";
+
+</script>
+
+</body>
+</html>
